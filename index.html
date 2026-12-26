@@ -1570,6 +1570,8 @@ button{font-family:inherit}
     var btn = e.target.closest ? e.target.closest(".tab") : null;
     if (!btn) return;
     state.cat = btn.getAttribute("data-cat");
+    state.q = "";
+    if (searchEl) searchEl.value = "";
     state.theme = "all";
     syncTabs(state.cat);
     syncThemes("all");
@@ -1591,6 +1593,8 @@ button{font-family:inherit}
       var btn = e.target.closest ? e.target.closest(".tchip") : null;
       if (!btn) return;
       state.theme = btn.getAttribute("data-theme");
+      state.q = "";
+      if (searchEl) searchEl.value = "";
       if (state.theme !== "all"){
         state.cat = "all";
         syncTabs("all");
