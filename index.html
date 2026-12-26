@@ -1247,8 +1247,9 @@ button{font-family:inherit}
   }
 
   function giftCardHTML(p){
-    var storeName = "카카오 선물하기";
-    var goText = "선물하기에서 보기";
+    var isKakao = !p.store || p.store === "kakao";
+    var storeName = isKakao ? "카카오 선물하기" : (p.store === "toss" ? "토스쇼핑" : "G마켓");
+    var goText = isKakao ? "선물하기에서 보기" : (p.store === "toss" ? "토스쇼핑에서 보기" : "G마켓에서 보기");
     var off = discountInfo(p);
     return '<a class="gcard" href="' + esc(p.url) + '" target="_blank" rel="sponsored nofollow noopener" aria-label="' + esc(p.name) + ' ' + storeLabel(p) + '">' +
       '<div class="gmedia">' +
